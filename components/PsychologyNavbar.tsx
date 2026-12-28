@@ -1,32 +1,54 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import ThemeToggle from './ThemeToggle';
+import { VluBrandShield } from './VluBrandEmblem';
+
+const SECTION_IDS = ['vlu-study', 'interdisciplinary', 'bookshelf', 'contact'];
 
 export default function PsychologyNavbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState<string>('');
+  const hamburgerRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
+      if (e.key === 'Escape' && isOpen) {
         setIsOpen(false);
+        hamburgerRef.current?.focus();
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, []);
+  }, [isOpen]);
 
   useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
+    document.body.style.overflow = isOpen ? 'hidden' : '';
     return () => {
       document.body.style.overflow = '';
     };
   }, [isOpen]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !('IntersectionObserver' in window)) return;
+    const elements = SECTION_IDS.map((id) => document.getElementById(id)).filter(
+      (el): el is HTMLElement => Boolean(el)
+    );
+    if (elements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible.length > 0) setActiveSection(visible[0].target.id);
+      },
+      { rootMargin: '-22% 0px -58% 0px', threshold: [0.1, 0.35, 0.6] }
+    );
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
 
   const closeMenu = () => setIsOpen(false);
 
@@ -37,71 +59,147 @@ export default function PsychologyNavbar() {
         onClick={closeMenu}
         aria-hidden="true"
       />
-      <header className="header">
-      <nav className="nav">
-        <div className="nav-brand">
-          <Link href="/" className="brand-link" onClick={closeMenu}>
-            <h1>NTABLP</h1>
-            <span className="brand-tag" style={{ color: 'var(--psych-teal)', borderColor: 'var(--psych-teal)' }}>
-              HUSC • VLU
-            </span>
-          </Link>
+      <div className="vlu-header-wrap">
+        <div className="vlu-utility-bar">
+          <div className="vlu-utility-inner">
+            <div className="vlu-utility-identity">
+              <span>Khoa Xã hội và Nhân văn — Trường Đại học Văn Lang</span>
+            </div>
+            <ul className="vlu-utility-links">
+              <li>
+                <Link href="/">Trang chủ</Link>
+              </li>
+              <li>
+                <Link href="/psychology/" className="is-active" aria-current="page">
+                  Tâm lý học VLU
+                </Link>
+              </li>
+              <li>
+                <Link href="/course/">Khóa học</Link>
+              </li>
+              <li>
+                <a
+                  href="https://amdg-ad-majorem-dei-gloriam.notion.site/30501?v=a6d58564694e83b2aaf108ac39b94ef4"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Blog AMDG
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/document/CV_Nguyen_Tuan_Anh_NTABLP.pdf"
+                  download="CV_Nguyen_Tuan_Anh_NTABLP.pdf"
+                  className="vlu-utility-cv"
+                >
+                  Tải CV (PDF)
+                </a>
+              </li>
+            </ul>
+          </div>
         </div>
 
-        <div className="nav-right">
-          <ul className={`nav-menu ${isOpen ? 'active' : ''}`}>
-            <li>
-              <Link href="/" onClick={closeMenu}>
-                TRANG CHỦ
-              </Link>
-            </li>
-            <li>
-              <a href="#vlu-study" onClick={closeMenu}>
-                NGÀNH HỌC VLU
-              </a>
-            </li>
-            <li>
-              <a href="#interdisciplinary" onClick={closeMenu}>
-                ĐIỂM GIAO THOA
-              </a>
-            </li>
-            <li>
-              <a href="#bookshelf" onClick={closeMenu}>
-                TỦ SÁCH
-              </a>
-            </li>
-            <li>
-              <Link href="/course/" onClick={closeMenu}>
-                KHÓA HỌC KỸ THUẬT
-              </Link>
-            </li>
-            <li>
-              <a
-                href="https://amdg-ad-majorem-dei-gloriam.notion.site/30501?v=a6d58564694e83b2aaf108ac39b94ef4"
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={closeMenu}
-              >
-                BLOG AMDG
-              </a>
-            </li>
-          </ul>
+        <header className="vlu-main-nav-bar">
+          <nav className="vlu-nav-inner" aria-label="Điều hướng Tâm lý học">
+            <Link href="/" className="vlu-brand-link" onClick={closeMenu}>
+              <VluBrandShield />
+              <div className="vlu-brand-text">
+                <span className="vlu-brand-name">NTABLP</span>
+                <span className="vlu-brand-sub">Tâm lý học Văn Lang</span>
+              </div>
+            </Link>
 
-          <ThemeToggle />
+            <div className="vlu-nav-right">
+              <ul className={`vlu-nav-menu ${isOpen ? 'active' : ''}`}>
+                <li>
+                  <Link href="/" onClick={closeMenu}>
+                    Trang chủ
+                  </Link>
+                </li>
+                <li>
+                  <a
+                    href="#vlu-study"
+                    className={activeSection === 'vlu-study' ? 'is-active' : undefined}
+                    aria-current={activeSection === 'vlu-study' ? 'location' : undefined}
+                    onClick={closeMenu}
+                  >
+                    Đào tạo VLU
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#interdisciplinary"
+                    className={activeSection === 'interdisciplinary' ? 'is-active' : undefined}
+                    aria-current={activeSection === 'interdisciplinary' ? 'location' : undefined}
+                    onClick={closeMenu}
+                  >
+                    Giao thoa liên ngành
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#bookshelf"
+                    className={activeSection === 'bookshelf' ? 'is-active' : undefined}
+                    aria-current={activeSection === 'bookshelf' ? 'location' : undefined}
+                    onClick={closeMenu}
+                  >
+                    Tủ sách
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#contact"
+                    className={activeSection === 'contact' ? 'is-active' : undefined}
+                    aria-current={activeSection === 'contact' ? 'location' : undefined}
+                    onClick={closeMenu}
+                  >
+                    Đối thoại
+                  </a>
+                </li>
+                <li>
+                  <Link href="/course/" onClick={closeMenu}>
+                    Khóa học kỹ thuật
+                  </Link>
+                </li>
 
-          <button
-            className={`hamburger ${isOpen ? 'active' : ''}`}
-            aria-label="Mở menu điều hướng"
-            aria-expanded={isOpen}
-            onClick={() => setIsOpen(!isOpen)}
-          >
-            <span></span>
-            <span></span>
-            <span></span>
-          </button>
-        </div>
-      </nav>
-    </header>
+                <li className="vlu-mobile-only-links">
+                  <a
+                    href="/document/CV_Nguyen_Tuan_Anh_NTABLP.pdf"
+                    download="CV_Nguyen_Tuan_Anh_NTABLP.pdf"
+                    className="vlu-flag-btn vlu-flag-btn--amber vlu-flag-btn--sm"
+                    onClick={closeMenu}
+                  >
+                    Tải CV (PDF)
+                  </a>
+                </li>
+              </ul>
+
+              <div className="vlu-nav-controls">
+                <a
+                  href="/document/CV_Nguyen_Tuan_Anh_NTABLP.pdf"
+                  download="CV_Nguyen_Tuan_Anh_NTABLP.pdf"
+                  className="vlu-flag-btn vlu-flag-btn--sm vlu-nav-cta-desktop"
+                >
+                  Tải CV (PDF)
+                </a>
+                <ThemeToggle />
+                <button
+                  ref={hamburgerRef}
+                  type="button"
+                  className={`vlu-hamburger ${isOpen ? 'active' : ''}`}
+                  aria-label={isOpen ? 'Đóng menu điều hướng' : 'Mở menu điều hướng'}
+                  aria-expanded={isOpen}
+                  onClick={() => setIsOpen(!isOpen)}
+                >
+                  <span />
+                  <span />
+                  <span />
+                </button>
+              </div>
+            </div>
+          </nav>
+        </header>
+      </div>
     </>
   );
 }

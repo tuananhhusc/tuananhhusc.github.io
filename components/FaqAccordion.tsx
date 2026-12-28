@@ -8,7 +8,7 @@ interface FaqItem {
 }
 
 export default function FaqAccordion({ items }: { items: FaqItem[] }) {
-  const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const [activeIndex, setActiveIndex] = useState<number | null>(0);
 
   const toggle = (index: number) => {
     setActiveIndex(activeIndex === index ? null : index);
@@ -23,6 +23,7 @@ export default function FaqAccordion({ items }: { items: FaqItem[] }) {
         return (
           <div key={index} className={`faq-accordion-item ${isOpen ? 'active' : ''}`}>
             <button
+              type="button"
               className="faq-question-btn"
               onClick={() => toggle(index)}
               aria-expanded={isOpen}
@@ -30,7 +31,7 @@ export default function FaqAccordion({ items }: { items: FaqItem[] }) {
             >
               <span>{item.question}</span>
               <span className="faq-chevron" aria-hidden="true">
-                ▼
+                +
               </span>
             </button>
             <div id={answerId} className="faq-answer-pane" role="region">

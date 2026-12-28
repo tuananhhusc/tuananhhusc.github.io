@@ -1,654 +1,688 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import Navbar from '@/components/Navbar';
+import SiteFooter from '@/components/SiteFooter';
+import CopyEmailButton from '@/components/CopyEmailButton';
+import { VluChevronRight, VluGeoCornerPattern } from '@/components/VluBrandEmblem';
 
 export default function HomePage() {
   return (
     <>
       <Navbar />
 
-      <main>
-        {/* Hero: Asymmetric Technical Dossier */}
-        <section className="hero-dossier" id="home">
-          <div className="hero-grid">
-            <div className="hero-primary">
-              <div className="status-indicator">
-                <span className="pulse-dot"></span>
-                <span>HỒ SƠ HỌC THUẬT &amp; KỸ THUẬT THỰC CHIẾN</span>
+      <main id="main-content" tabIndex={-1}>
+        {/* ================================================================
+            HERO: Pure Cinematic Architectural Stage
+           ================================================================ */}
+        <section className="vlu-hero" id="home">
+          <Image
+            src="/image/hero-image.webp"
+            alt="Kiến trúc kinh điển mang tinh thần A.M.D.G — Nguyễn Tuấn Anh"
+            fill
+            preload
+            sizes="100vw"
+            className="vlu-hero-bg"
+          />
+          <div className="vlu-hero-scrim" aria-hidden="true" />
+
+          <div className="vlu-hero-inner">
+            <div className="vlu-hero-copy">
+              <div className="vlu-hero-origin">
+                <span className="vlu-hero-origin-bar" aria-hidden="true" />
+                <span>Điện tử - Viễn thông (HUSC) &amp; Tâm lý học (VLU)</span>
               </div>
 
-              <h1 className="hero-name">
-                NGUYỄN TUẤN ANH
-                <span className="hero-title-role">
-                  Kỹ sư Điện tử Viễn thông (HUSC) • Nghiên cứu sinh Tâm lý học (ĐH Văn Lang)
-                </span>
-              </h1>
+              <h1 className="vlu-hero-title">Nguyễn Tuấn Anh</h1>
 
-              <p className="hero-credo">
-                Khởi nguồn từ những năm tháng trui rèn tư duy toán lý và kỹ thuật phần cứng tại Trường Đại học Khoa học - Đại học Huế (HUSC), cuộc đời một kỹ sư không chỉ có đường mạch in và thuật toán, mà còn mở rộng đến chiều sâu nội tâm khi bước vào ngành Tâm lý học tại Trường Đại học Văn Lang (VLU). Tôi hướng đến công nghệ vị nhân sinh — kết nối tri thức, nâng đỡ sức khỏe tinh thần và gieo yêu thương từ trái tim biết phó thác.
+              <p className="vlu-hero-subtitle">
+                Tôi thiết kế bo mạch PCB, lập trình vi điều khiển và hiện theo học ngành Tâm lý học tại Đại học Văn Lang — để hiểu cả đường đi của tín hiệu điện lẫn cách con người thực sự cảm nhận công nghệ.
               </p>
 
-              <div className="hero-actions">
-                <a href="#about" className="btn-solid">
-                  Xem Hồ Sơ Kỹ Thuật
+              <div className="vlu-hero-actions">
+                <a href="#about" className="vlu-flag-btn">
+                  Đọc câu chuyện của tôi
                 </a>
-                <a href="#psychology" className="btn-solid" style={{ background: 'var(--psych-teal)' }}>
-                  Giao Thoa Tâm Lý Học
-                </a>
-                <Link href="/course/" className="btn-wire">
-                  Khóa Học Thực Chiến
-                </Link>
                 <a
                   href="/document/CV_Nguyen_Tuan_Anh_NTABLP.pdf"
                   download="CV_Nguyen_Tuan_Anh_NTABLP.pdf"
-                  className="btn-wire"
-                  title="Tải Hồ Sơ Năng Lực / CV Nguyễn Tuấn Anh (PDF)"
+                  className="vlu-seemore-btn vlu-seemore-btn--light"
+                  title="Tải Hồ sơ Năng lực / CV Nguyễn Tuấn Anh (PDF)"
                 >
-                  Tải CV (PDF) ↓
+                  <span>Tải hồ sơ CV (PDF)</span>
+                  <span className="vlu-seemore-arrow">
+                    <VluChevronRight />
+                  </span>
                 </a>
+              </div>
+            </div>
+
+            <div className="vlu-hero-footnote" aria-label="Thông tin học thuật tóm tắt">
+              <strong>NTABLP • A.M.D.G</strong>
+              <span>ĐH Khoa học, ĐH Huế</span>
+              <br />
+              <span>ĐH Văn Lang, TP.HCM</span>
+            </div>
+          </div>
+        </section>
+
+        {/* ================================================================
+            SECTION 1: Overlapping Navy Callout + Clean Portrait
+           ================================================================ */}
+        <section className="vlu-section vlu-section--white" id="about">
+          <div className="vlu-container">
+            <div className="vlu-intro-grid">
+              <div className="vlu-intro-photo-frame">
+                <Image
+                  src="/image/profile.webp"
+                  alt="Chân dung Nguyễn Tuấn Anh — Kỹ sư Điện tử - Viễn thông (HUSC) và Sinh viên Tâm lý học (VLU)"
+                  width={2048}
+                  height={2048}
+                  sizes="(max-width: 960px) 90vw, 48vw"
+                />
+              </div>
+
+              <div className="vlu-intro-body">
+                <div className="vlu-overlap-title-box">
+                  <VluGeoCornerPattern stroke="#ffffff" position="top-right" />
+                  <h2>Từ bàn đo dao động ký ở Huế đến giảng đường Tâm lý học tại Văn Lang</h2>
+                </div>
+
+                <div className="vlu-intro-paragraphs">
+                  <p>
+                    Tôi là <strong>Nguyễn Tuấn Anh</strong>. Nền tảng kỹ thuật của tôi được rèn tại <strong>Trường Đại học Khoa học, Đại học Huế (HUSC)</strong>, ngành <strong>Công nghệ kỹ thuật Điện tử - Viễn thông</strong> (Khoa Điện, Điện tử và Công nghệ vật liệu). Công việc quen thuộc mỗi ngày là ngồi bên mỏ hàn, đọc datasheet linh kiện, vẽ mạch in nhiều lớp và bắt từng dạng xung nhiễu trên máy hiện sóng.
+                  </p>
+                  <p>
+                    Làm phần cứng đủ lâu, tôi nhận ra một nghịch lý: có những thiết bị chạy đúng từng thông số điện áp, nhưng lại khiến người sử dụng mệt mỏi hoặc căng thẳng. Câu hỏi đó đưa tôi đến với ngành <strong>Tâm lý học tại Khoa Xã hội và Nhân văn, Trường Đại học Văn Lang (VLU)</strong>. Với tôn chỉ <strong>A.M.D.G</strong> (<em>Ad Majorem Dei Gloriam</em> — Cho vinh danh Chúa hơn), tôi muốn mỗi sản phẩm mình làm ra vừa chính xác về kỹ thuật, vừa tử tế và hữu ích với con người.
+                  </p>
+                </div>
+
+                <div className="vlu-bio-credentials">
+                  <div>
+                    <span className="vlu-bio-cred-label">Nền tảng kỹ thuật</span>
+                    <span className="vlu-bio-cred-val">Điện tử - Viễn thông (HUSC)</span>
+                  </div>
+                  <div>
+                    <span className="vlu-bio-cred-label">Đang theo học</span>
+                    <span className="vlu-bio-cred-val">Tâm lý học — ĐH Văn Lang</span>
+                  </div>
+                  <div>
+                    <span className="vlu-bio-cred-label">Chuyên môn phần cứng</span>
+                    <span className="vlu-bio-cred-val">Altium PCB, STM32, ESP32, LoRa</span>
+                  </div>
+                  <div>
+                    <span className="vlu-bio-cred-label">Hướng quan tâm</span>
+                    <span className="vlu-bio-cred-val">Tâm sinh lý học, Cảm biến sinh học, HCI</span>
+                  </div>
+                </div>
+
                 <a
                   href="https://amdg-ad-majorem-dei-gloriam.notion.site/30501?v=a6d58564694e83b2aaf108ac39b94ef4"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-wire"
+                  className="vlu-seemore-btn"
                 >
-                  Blog AMDG
+                  <span>Đọc ghi chép trên Blog AMDG</span>
+                  <span className="vlu-seemore-arrow">
+                    <VluChevronRight />
+                  </span>
                 </a>
               </div>
             </div>
+          </div>
+        </section>
 
-            {/* Bảng Thông Số Kỹ Thuật Thực Tế */}
-            <div className="hero-spec-card">
-              <div className="spec-header">
-                <span className="spec-label">HỒ SƠ CHUYÊN MÔN &amp; HỌC THUẬT</span>
-                <span className="spec-chip">CHÍNH THỨC</span>
-              </div>
-
-              <div className="spec-table">
-                <div className="spec-row">
-                  <span className="spec-key">CHUYÊN MÔN:</span>
-                  <span className="spec-val">Điện tử Viễn thông (HUSC) &amp; Tâm lý học (VLU)</span>
+        {/* ================================================================
+            SECTION 2: Borderless Crimson Principles + Stepped Navy Stats
+           ================================================================ */}
+        <section aria-label="Nguyên tắc làm việc và dấu mốc thực tế">
+          <div className="vlu-crimson-band">
+            <VluGeoCornerPattern stroke="#ffe2a9" position="top-right" />
+            <div className="vlu-container" style={{ position: 'relative', zIndex: 1 }}>
+              <div className="vlu-split-head">
+                <div className="vlu-split-head-left">
+                  <h2 className="vlu-section-title">Bốn nguyên tắc tôi giữ trong công việc</h2>
                 </div>
-                <div className="spec-row">
-                  <span className="spec-key">ĐẠI HỌC 01:</span>
-                  <span className="spec-val">ĐH Khoa Học - ĐH Huế (HUSC) • ĐTVT</span>
-                </div>
-                <div className="spec-row">
-                  <span className="spec-key">ĐẠI HỌC 02:</span>
-                  <span className="spec-val">ĐH Văn Lang (VLU) • Tâm Lý Học</span>
-                </div>
-                <div className="spec-row">
-                  <span className="spec-key">VI ĐIỀU KHIỂN:</span>
-                  <span className="spec-val">STM32 (ARM Cortex-M), ESP32 SoC</span>
-                </div>
-                <div className="spec-row">
-                  <span className="spec-key">TRUYỀN THÔNG RF:</span>
-                  <span className="spec-val">Sub-GHz 433/915 MHz, LoRa, BLE, WiFi</span>
-                </div>
-                <div className="spec-row">
-                  <span className="spec-key">HƯỚNG NGHIÊN CỨU:</span>
-                  <span className="spec-val">Tâm sinh lý học, Cảm biến sinh học, HCI</span>
-                </div>
-                <div className="spec-row">
-                  <span className="spec-key">TÔN CHỈ:</span>
-                  <span className="spec-val">A.M.D.G (Ad Majorem Dei Gloriam)</span>
+                <div className="vlu-split-head-right">
+                  <p className="vlu-section-lead">
+                    Mạch điện sai một đường mass thì toàn hệ thống nhiễu; cách sống và cách làm nghề cũng cần những nguyên tắc rõ ràng như vậy.
+                  </p>
                 </div>
               </div>
 
-              <div className="spec-footer-profile">
-                <img
-                  src="/image/profile.webp"
-                  alt="Nguyễn Tuấn Anh (NTABLP) - Kỹ sư Điện tử Viễn thông HUSC &amp; Tâm lý học VLU"
-                  className="mini-avatar"
-                  width="60"
-                  height="60"
-                  loading="lazy"
-                />
-                <div className="profile-meta">
-                  <h4>Nguyễn Tuấn Anh (NTABLP)</h4>
-                  <p>Kỹ sư ĐTVT (ĐH Khoa học Huế) • Sinh viên Tâm lý học (ĐH Văn Lang)</p>
+              <div className="vlu-values-grid">
+                <article className="vlu-value-col">
+                  <h3>Chặt chẽ từ bản vẽ</h3>
+                  <p>
+                    Tính kỹ dòng tải, thoát nhiệt, mặt mass liền mạch và lọc nhiễu ngay từ bước vẽ sơ đồ nguyên lý — thay vì chờ mạch chạy lỗi rồi mới vá bằng dây câu.
+                  </p>
+                </article>
+
+                <article className="vlu-value-col">
+                  <h3>Hiểu sát phần cứng</h3>
+                  <p>
+                    Viết firmware sát thanh ghi và ngoại vi trên STM32/ESP32 cùng FreeRTOS, kiểm soát nguồn nuôi và dòng ngủ sâu thay vì chỉ ghép thư viện sẵn có.
+                  </p>
+                </article>
+
+                <article className="vlu-value-col">
+                  <h3>Đặt người dùng làm gốc</h3>
+                  <p>
+                    Học Tâm lý học giúp tôi nhìn rõ giới hạn chú ý và phản ứng căng thẳng của não bộ, để thiết bị trở nên dễ dùng và bớt làm phiền người sử dụng.
+                  </p>
+                </article>
+
+                <article className="vlu-value-col">
+                  <h3>Sống chậm trong A.M.D.G</h3>
+                  <p>
+                    Ghi chép lại cả những lần thiết kế sai lẫn bài học thực tế để chia sẻ minh bạch cho người đi sau, giữ sự bình tĩnh trước áp lực tiến độ.
+                  </p>
+                </article>
+              </div>
+            </div>
+          </div>
+
+          <div className="vlu-stats-split">
+            <div className="vlu-stats-left">
+              <h3>Muốn tự vẽ mạch và lập trình bo mạch chạy thật?</h3>
+              <p>
+                Tôi hệ thống lại quy trình thực hành Altium Designer và STM32 thành lộ trình 8 tuần dành cho sinh viên kỹ thuật muốn bắt tay làm sản phẩm hoàn chỉnh.
+              </p>
+              <div style={{ marginTop: 8 }}>
+                <Link href="/course/" className="vlu-seemore-btn vlu-seemore-btn--light">
+                  <span>Xem chi tiết khóa học</span>
+                  <span className="vlu-seemore-arrow">
+                    <VluChevronRight />
+                  </span>
+                </Link>
+              </div>
+            </div>
+
+            <div className="vlu-stats-right">
+              <div className="vlu-stat-item">
+                <div className="vlu-stat-num">20+</div>
+                <div className="vlu-stat-label">
+                  Bo mạch PCB và nguyên mẫu phần cứng đã thiết kế, hàn và đo kiểm
+                </div>
+              </div>
+
+              <div className="vlu-stat-item">
+                <div className="vlu-stat-num">02</div>
+                <div className="vlu-stat-label">
+                  Môi trường đào tạo: Điện tử - Viễn thông (HUSC) &amp; Tâm lý học (VLU)
+                </div>
+              </div>
+
+              <div className="vlu-stat-item">
+                <div className="vlu-stat-num">8 Tuần</div>
+                <div className="vlu-stat-label">
+                  Lộ trình thực hành từ chọn linh kiện đến hàn mạch và nạp code STM32
                 </div>
               </div>
             </div>
           </div>
         </section>
 
-        {/* Editorial Biography: About Section */}
-        <section className="about-section" id="about">
-          <div className="editorial-layout">
-            <div className="section-label-col">
-              <span className="section-num">01 / HỒ SƠ NĂNG LỰC</span>
-              <h2 className="section-heading-editorial">Quan Điểm Nghề Nghiệp</h2>
-            </div>
-
-            <div className="editorial-content">
-              <h3>Sự giao thoa giữa kỷ luật mạch điện và không gian tĩnh lặng nội tâm</h3>
-
-              <p className="editorial-lead">
-                Tôi là Nguyễn Tuấn Anh. Hành trình chuyên môn của tôi bắt đầu từ giảng đường <strong>Trường Đại học Khoa học - Đại học Huế (HUSC)</strong> với chuyên ngành <strong>Điện tử Viễn thông</strong>.
-              </p>
-
-              <p className="editorial-text">
-                Tại HUSC, tôi được trui rèn kỷ luật tư duy logic, toán lý bán dẫn, kỹ thuật vi mạch và lý thuyết truyền sóng vô tuyến từ những người thầy giàu tâm huyết. Không gian nghiên cứu của tôi gắn liền với dao động ký, mỏ hàn thiếc, những bo mạch in nhiều lớp và các giao thức truyền dữ liệu không dây.
-              </p>
-
-              <p className="editorial-text">
-                Kế thừa nền tảng kỹ thuật vững chắc từ HUSC, tôi tiếp tục mở rộng chiều sâu nhận thức với ngành <strong>Tâm lý học tại Trường Đại học Văn Lang (VLU)</strong>. Trang web <em>NTABLP</em> không phải là một tấm danh thiếp quảng cáo, mà là một không gian học thuật ghi lại hành trình kết hợp giữa độ chính xác của kỹ thuật và sự thấu cảm của khoa học hành vi con người.
-              </p>
-
-              <p className="editorial-text">
-                Sau những giờ làm việc tập trung cao độ bên linh kiện SMD siêu nhỏ, tôi tìm thấy điểm tựa trong sự thinh lặng. Tinh thần <strong>AMDG</strong> (Làm mọi sự vì vinh quang Chúa lớn hơn) nhắc nhở tôi rằng mọi năng lực kỹ thuật đều mang một đích đến cao đẹp hơn: phụng sự, san sẻ tri thức và gieo yêu thương trong cuộc sống.
-              </p>
-
-              <div className="principles-grid">
-                <div className="principle-item">
-                  <span className="principle-tag">NỀN TẢNG KỸ THUẬT (HUSC)</span>
-                  <h4>Kỷ Luật Phần Cứng</h4>
-                  <p>
-                    Thừa hưởng truyền thống đào tạo khoa học cơ bản từ Đại học Khoa học Huế, tuân thủ nghiêm ngặt quy tắc bố trí linh kiện, thoát nhiệt và tương thích điện từ trường (EMC/EMI).
-                  </p>
-                </div>
-
-                <div className="principle-item">
-                  <span className="principle-tag">TƯ DUY HỆ THỐNG</span>
-                  <h4>Tối Ưu Tận Gốc</h4>
-                  <p>
-                    Lập trình nhúng sát với thanh ghi phần cứng (Bare-metal / FreeRTOS) nhằm tối ưu hóa dòng tiêu thụ tĩnh (uA) cho các thiết bị chạy bằng pin.
-                  </p>
-                </div>
-
-                <div className="principle-item">
-                  <span className="principle-tag">GIÁ TRỊ CỘNG ĐỒNG</span>
-                  <h4>Chia Sẻ Minh Bạch</h4>
-                  <p>
-                    Biến những lý thuyết viễn thông và thiết kế phức tạp thành những bài học thực chiến, dễ hiểu, giúp người mới học có thể tự tay làm được sản phẩm.
-                  </p>
-                </div>
-
-                <div className="principle-item">
-                  <span className="principle-tag">CHIỀU SÂU TÂM HỒN</span>
-                  <h4>AMDG &amp; Bình An</h4>
-                  <p>
-                    Giữ tâm trí sáng suốt và phó thác giữa áp lực tiến độ, biến công việc chế tạo kỹ thuật thành niềm vui phục vụ tha nhân.
-                  </p>
-                </div>
-
-                <div className="principle-item" style={{ borderColor: 'var(--psych-teal)' }}>
-                  <span className="principle-tag" style={{ color: 'var(--psych-teal)' }}>CON NGƯỜI &amp; TÂM TRÍ (VLU)</span>
-                  <h4>Tâm Lý Học Vị Nhân Sinh</h4>
-                  <p>
-                    Theo học ngành Tâm lý học tại Trường Đại học Văn Lang (VLU) để thấu suốt hành vi và thế giới nội tâm con người, hướng công nghệ về giá trị nhân bản, chữa lành và phục vụ cộng đồng.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Technical Spec Matrix: Skills Section */}
-        <section className="matrix-section" id="skills">
-          <div className="container">
-            <div className="editorial-layout" style={{ marginBottom: '2rem' }}>
-              <div className="section-label-col">
-                <span className="section-num">02 / NĂNG LỰC KỸ THUẬT</span>
-                <h2 className="section-heading-editorial">Thông Số Năng Lực</h2>
-              </div>
-              <div>
-                <p className="editorial-lead" style={{ marginBottom: 0 }}>
-                  Ma trận các lĩnh vực chuyên sâu từ thiết kế phần cứng vật lý đến tầng mạng và kiến trúc phần mềm điều khiển.
-                </p>
-              </div>
-            </div>
-
-            <div className="matrix-grid">
-              {/* Domain 01 */}
-              <div className="matrix-card">
-                <div className="matrix-card-header">
-                  <span className="matrix-domain">CHUYÊN MÔN 01 / PHẦN CỨNG</span>
-                  <span className="matrix-domain">THIẾT KẾ MẠCH IN</span>
-                </div>
-                <h3 className="matrix-title">Thiết Kế Mạch In &amp; Phần Cứng (EDA)</h3>
-                <p className="matrix-desc">
-                  Thiết kế sơ đồ nguyên lý (Schematics) và bố trí mạch in nhiều lớp (Multi-layer PCB). Kiểm soát trở kháng đường truyền cao tần (Impedance Control), phân bổ mặt mass (Ground plane) và bố trí tụ bypass lọc nhiễu chủ động.
-                </p>
-                <div className="spec-chips-row">
-                  <span className="spec-chip-item">Altium Designer</span>
-                  <span className="spec-chip-item">KiCad EDA</span>
-                  <span className="spec-chip-item">Multi-layer Stackup</span>
-                  <span className="spec-chip-item">SMD Assembly</span>
-                  <span className="spec-chip-item">EMC / EMI Filter</span>
-                </div>
-              </div>
-
-              {/* Domain 02 */}
-              <div className="matrix-card">
-                <div className="matrix-card-header">
-                  <span className="matrix-domain">CHUYÊN MÔN 02 / HỆ THỐNG NHÚNG</span>
-                  <span className="matrix-domain">VI ĐIỀU KHIỂN &amp; RTOS</span>
-                </div>
-                <h3 className="matrix-title">Kiến Trúc Nhúng &amp; Vi Điều Khiển</h3>
-                <p className="matrix-desc">
-                  Lập trình vi điều khiển kiến trúc ARM Cortex-M và SoC hai lõi. Làm chủ các khối ngoại vi phần cứng tốc độ cao (DMA, Timer Input Capture, ADC kép), quản lý đa nhiệm đa luồng với hệ điều hành thời gian thực FreeRTOS.
-                </p>
-                <div className="spec-chips-row">
-                  <span className="spec-chip-item">STM32 (Cortex-M0/M4)</span>
-                  <span className="spec-chip-item">ESP32 SoC</span>
-                  <span className="spec-chip-item">FreeRTOS</span>
-                  <span className="spec-chip-item">UART / SPI / I2C / CAN</span>
-                  <span className="spec-chip-item">Low-Power Modes</span>
-                </div>
-              </div>
-
-              {/* Domain 03 */}
-              <div className="matrix-card">
-                <div className="matrix-card-header">
-                  <span className="matrix-domain">CHUYÊN MÔN 03 / VIỄN THÔNG</span>
-                  <span className="matrix-domain">MẠNG CẢM BIẾN IOT</span>
-                </div>
-                <h3 className="matrix-title">Viễn Thông &amp; Mạng Cảm Biến Không Dây</h3>
-                <p className="matrix-desc">
-                  Khai thác công nghệ truyền thông vô tuyến Sub-GHz tầm xa công suất thấp. Tích hợp giao thức IoT gửi nhận dữ liệu cảm biến đa điểm lên Gateway máy chủ đám mây và bảng điều khiển trực quan.
-                </p>
-                <div className="spec-chips-row">
-                  <span className="spec-chip-item">LoRa / LoRaWAN</span>
-                  <span className="spec-chip-item">MQTT Broker</span>
-                  <span className="spec-chip-item">BLE / WiFi</span>
-                  <span className="spec-chip-item">Ăng-ten Phối hợp Trở kháng</span>
-                  <span className="spec-chip-item">Truyền dẫn số</span>
-                </div>
-              </div>
-
-              {/* Domain 04 */}
-              <div className="matrix-card">
-                <div className="matrix-card-header">
-                  <span className="matrix-domain">CHUYÊN MÔN 04 / THUẬT TOÁN</span>
-                  <span className="matrix-domain">XỬ LÝ DỮ LIỆU SỐ</span>
-                </div>
-                <h3 className="matrix-title">Thuật Toán &amp; Công Cụ Kỹ Thuật</h3>
-                <p className="matrix-desc">
-                  Sử dụng ngôn ngữ C/C++ thuần cho firmware yêu cầu thời gian thực khắt khe, kết hợp Python và MATLAB để mô phỏng bộ lọc số (FIR/IIR) và xử lý dữ liệu trước khi nạp vào mạch thực tế.
-                </p>
-                <div className="spec-chips-row">
-                  <span className="spec-chip-item">Embedded C/C++</span>
-                  <span className="spec-chip-item">Python Analytics</span>
-                  <span className="spec-chip-item">MATLAB / Simulink</span>
-                  <span className="spec-chip-item">Git Version Control</span>
-                  <span className="spec-chip-item">Keil C / STM32Cube</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Project Dossiers: Projects Section */}
-        <section className="dossiers-section" id="projects">
-          <div className="container">
-            <div className="editorial-layout" style={{ marginBottom: '2rem' }}>
-              <div className="section-label-col">
-                <span className="section-num">03 / HỒ SƠ DỰ ÁN</span>
-                <h2 className="section-heading-editorial">Hồ Sơ Dự Án</h2>
-              </div>
-              <div>
-                <p className="editorial-lead" style={{ marginBottom: 0 }}>
-                  Các sản phẩm phần cứng và hệ thống nhúng đã được thiết kế, gia công bo mạch thực tế và đo kiểm hoạt động ổn định.
-                </p>
-              </div>
-            </div>
-
-            <div className="dossier-list">
-              {/* Dossier 01 */}
-              <div className="dossier-card">
-                <div className="dossier-sidebar">
-                  <div>
-                    <span className="dossier-id">DỰ ÁN 01 • GIÁM SÁT MÔI TRƯỜNG</span>
-                    <h4 className="dossier-cat">Hệ Thống Trạm Quan Trắc Đa Điểm</h4>
-                  </div>
-                  <div className="dossier-tech-stack">
-                    <span>• Vi điều khiển: ESP32 Dual-core</span>
-                    <span>• Hệ điều hành: FreeRTOS</span>
-                    <span>• Giao thức: MQTT / TLS</span>
-                    <span>• Nguồn điện: Năng lượng mặt trời &amp; Li-ion</span>
-                  </div>
-                </div>
-                <div className="dossier-main">
-                  <h3>Trạm Giám Sát Môi Trường &amp; Cảnh Báo Sớm Thời Gian Thực</h3>
-                  <p>
-                    Hệ thống phần cứng đo đạc liên tục các chỉ số nhiệt độ, độ ẩm và nồng độ bụi mịn PM2.5 tại hiện trường. Thiết bị được tối ưu chế độ ngủ sâu (Deep-sleep) chỉ tiêu thụ dòng 12 uA khi chờ, định kỳ thức dậy lấy mẫu và truyền dữ liệu lên Dashboard thông qua mạng không dây.
-                  </p>
-                  <ul className="dossier-points">
-                    <li>Bo mạch in 2 lớp tùy chỉnh kích thước 70x50mm chuẩn chống ẩm IP65.</li>
-                    <li>Tự động kích hoạt thông báo sự cố qua Telegram Bot khi chỉ số vượt ngưỡng an toàn.</li>
-                    <li>Duy trì hoạt động liên tục nhờ hệ thống sạc pin mặt trời tích hợp bộ ngắt bảo vệ pin.</li>
-                  </ul>
-                </div>
-              </div>
-
-              {/* Dossier 02 */}
-              <div className="dossier-card">
-                <div className="dossier-sidebar">
-                  <div>
-                    <span className="dossier-id">DỰ ÁN 02 • THU THẬP TÍN HIỆU</span>
-                    <h4 className="dossier-cat">Bo Mạch Thu Thập Tín Hiệu Chuyên Dụng</h4>
-                  </div>
-                  <div className="dossier-tech-stack">
-                    <span>• Thiết kế EDA: Altium Designer</span>
-                    <span>• Vi xử lý: STM32 ARM Cortex-M4</span>
-                    <span>• Mạch in: 2 lớp FR-4 tiêu chuẩn</span>
-                    <span>• Tín hiệu: Khuếch đại tạp âm siêu thấp</span>
-                  </div>
-                </div>
-                <div className="dossier-main">
-                  <h3>Bo Mạch Thu Thập &amp; Xử Lý Tín Hiệu Tương Tự Độ Nhiễu Thấp</h3>
-                  <p>
-                    Thiết kế phần cứng hoàn chỉnh phục vụ nghiên cứu tín hiệu cảm biến sinh học và công nghiệp biên độ nhỏ (mV). Mạch tích hợp tầng lọc tích cực dải thông (Active Bandpass Filter), bộ cách ly nguồn DC-DC chống sốc điện và thuật toán trung bình trượt nạp trực tiếp vào chip.
-                  </p>
-                  <ul className="dossier-points">
-                    <li>Thiết kế đường ground plane cách ly nghiêm ngặt giữa khối tương tự (Analog) và số (Digital).</li>
-                    <li>Tỷ số triệt tín hiệu đồng pha (CMRR) cao, triệt tiêu hiệu quả can nhiễu lưới điện 50Hz.</li>
-                    <li>Giao tiếp xuất dữ liệu tốc độ cao qua cổng USB CDC thời gian thực lên máy tính.</li>
-                  </ul>
-                </div>
-              </div>
-
-              {/* Dossier 03 */}
-              <div className="dossier-card">
-                <div className="dossier-sidebar">
-                  <div>
-                    <span className="dossier-id">DỰ ÁN 03 • TRUYỀN THÔNG LORA</span>
-                    <h4 className="dossier-cat">Node Truyền Thông Không Dây Tầm Xa</h4>
-                  </div>
-                  <div className="dossier-tech-stack">
-                    <span>• IC thu phát: Semtech SX1278</span>
-                    <span>• Băng tần: 433 MHz Sub-GHz</span>
-                    <span>• Cự ly: 2.5 km (Khu dân cư)</span>
-                    <span>• Ăng-ten: Phối hợp chuẩn 50 Ohm</span>
-                  </div>
-                </div>
-                <div className="dossier-main">
-                  <h3>Node Thu Phát Tín Hiệu Xuyên Tường Công Suất Thấp LoRa</h3>
-                  <p>
-                    Giải pháp kết nối không dây cho các khu vực địa hình che chắn, cách xa hạ tầng mạng 4G/WiFi. Mô-đun sử dụng công nghệ trải phổ Chirp Spread Spectrum cho phép thu nhận tín hiệu ngay cả khi mức năng lượng sóng thấp hơn ngưỡng tạp âm môi trường (SNR âm).
-                  </p>
-                  <ul className="dossier-points">
-                    <li>Đường mạch RF được tính toán phối hợp trở kháng chuẩn xác 50 Ohm hạn chế phản xạ sóng.</li>
-                    <li>Tùy biến linh hoạt hệ số trải phổ (Spreading Factor SF7 - SF12) theo khoảng cách thực tế.</li>
-                    <li>Hỗ trợ cấu trúc mạng hình sao (Star network) kết nối hàng chục node về một trạm thu trung tâm.</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Psychology & Cognitive Sciences: ĐH Văn Lang & Giao Thoa Kỹ Thuật */}
-        <section className="psychology-section" id="psychology">
-          <div className="container">
-            <div className="editorial-layout" style={{ marginBottom: '2rem' }}>
-              <div className="section-label-col">
-                <span className="section-num" style={{ color: 'var(--psych-teal)' }}>04 / TÂM LÝ HỌC &amp; HÀNH VI</span>
-                <h2 className="section-heading-editorial">Tâm Lý Học &amp; Công Nghệ Vị Nhân Sinh</h2>
-              </div>
-              <div>
-                <p className="editorial-lead" style={{ color: 'var(--psych-teal)', marginBottom: 0 }}>
-                  Hành trình theo học ngành Tâm lý học tại Trường Đại học Văn Lang (VLU) — Kết hợp tư duy hệ thống của kỹ sư phần cứng với sự thấu cảm sâu sắc của khoa học hành vi và sức khỏe tinh thần.
-                </p>
-              </div>
-            </div>
-
-            {/* Dual Academic Affiliation Banner */}
-            <div className="vlu-affiliation-card">
-              <div className="vlu-info">
-                <h4>Đại Học Khoa Học Huế (HUSC) &amp; Đại Học Văn Lang (VLU)</h4>
+        {/* ================================================================
+            SECTION 3: Technical Competencies
+           ================================================================ */}
+        <section className="vlu-section vlu-section--cool" id="skills">
+          <div className="vlu-container">
+            <div className="vlu-faculties-layout">
+              <div className="vlu-faculties-sticky">
+                <h2 className="vlu-section-title">Chuyên môn Điện tử &amp; Hệ thống Nhúng</h2>
                 <p>
-                  <strong>Nền tảng kỹ thuật:</strong> Kỹ sư Điện tử Viễn thông – Trường Đại học Khoa học, Đại học Huế (HUSC)
-                  <br />
-                  <strong>Chuyên ngành hiện tại:</strong> Cử nhân Tâm lý học – Khoa Khoa học Xã hội &amp; Nhân văn, Trường Đại học Văn Lang (VLU)
-                  <br />
-                  <strong>Định hướng nghiên cứu:</strong> Sinh lý học thần kinh (Psychophysiology), Cảm biến sinh học &amp; Công nghệ hỗ trợ sức khỏe tinh thần.
+                  Bốn mảng kỹ thuật tôi làm việc thường xuyên nhất — từ thiết kế mạch in vật lý, lập trình vi điều khiển, truyền thông vô tuyến đến phân tích tín hiệu số.
+                </p>
+                <Link href="/course/" className="vlu-flag-btn">
+                  Xem lộ trình đào tạo
+                </Link>
+              </div>
+
+              <div className="vlu-domains-grid">
+                <article className="vlu-domain-cell">
+                  <span className="vlu-domain-icon" aria-hidden="true">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7">
+                      <rect x="4" y="4" width="16" height="16" rx="2" />
+                      <rect x="9" y="9" width="6" height="6" />
+                      <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3" />
+                    </svg>
+                  </span>
+                  <h3>Thiết kế mạch in &amp; Phần cứng (EDA)</h3>
+                  <p>
+                    Vẽ sơ đồ nguyên lý và bố trí mạch in 2 đến 4 lớp trên Altium Designer và KiCad. Chú trọng đường đi dòng hồi tiếp (return path), phối hợp trở kháng cao tần và đặt tụ lọc nguồn sát chân IC.
+                  </p>
+                  <div className="vlu-spec-line">
+                    Altium Designer / KiCad / Multi-layer PCB / SMD / EMC–EMI
+                  </div>
+                </article>
+
+                <article className="vlu-domain-cell">
+                  <span className="vlu-domain-icon" aria-hidden="true">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7">
+                      <polyline points="16 18 22 12 16 6" />
+                      <polyline points="8 6 2 12 8 18" />
+                      <line x1="14" y1="4" x2="10" y2="20" />
+                    </svg>
+                  </span>
+                  <h3>Vi điều khiển &amp; Hệ thống nhúng RTOS</h3>
+                  <p>
+                    Lập trình dòng chip ARM Cortex-M (STM32) và ESP32 bằng C/C++. Khai thác trực tiếp DMA, ngắt Timer, ADC và chia tác vụ rõ ràng trên FreeRTOS để mạch chạy ổn định dài ngày.
+                  </p>
+                  <div className="vlu-spec-line">
+                    STM32 / ESP32 / FreeRTOS / UART–SPI–I2C–CAN / Low-Power
+                  </div>
+                </article>
+
+                <article className="vlu-domain-cell">
+                  <span className="vlu-domain-icon" aria-hidden="true">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7">
+                      <path d="M5 12.55a11 11 0 0 1 14.08 0" />
+                      <path d="M1.42 9a16 16 0 0 1 21.16 0" />
+                      <path d="M8.53 16.11a6 6 0 0 1 6.95 0" />
+                      <circle cx="12" cy="20" r="1" fill="currentColor" />
+                    </svg>
+                  </span>
+                  <h3>Truyền thông vô tuyến &amp; Mạng cảm biến</h3>
+                  <p>
+                    Thiết kế node thu phát Sub-GHz tầm xa băng tần 433 MHz với công suất tiêu thụ thấp, tính toán mạch phối hợp ăng-ten 50 Ω và truyền gói tin cảm biến về máy chủ qua giao thức MQTT.
+                  </p>
+                  <div className="vlu-spec-line">
+                    LoRa / LoRaWAN / MQTT / BLE–WiFi / RF 50 Ω
+                  </div>
+                </article>
+
+                <article className="vlu-domain-cell">
+                  <span className="vlu-domain-icon" aria-hidden="true">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7">
+                      <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                    </svg>
+                  </span>
+                  <h3>Xử lý tín hiệu số &amp; Phân tích dữ liệu</h3>
+                  <p>
+                    Mô phỏng đáp ứng tần số của bộ lọc số (FIR/IIR) trên MATLAB và Python trước khi chuyển sang mã C chạy thời gian thực trên vi điều khiển, ứng dụng trong lọc nhiễu tín hiệu cảm biến.
+                  </p>
+                  <div className="vlu-spec-line">
+                    Embedded C/C++ / Python / MATLAB–Simulink / STM32Cube / Git
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ================================================================
+            SECTION 4: Hardware Dossiers Grid
+           ================================================================ */}
+        <section className="vlu-section vlu-section--white" id="projects">
+          <div className="vlu-container">
+            <div className="vlu-split-head">
+              <div className="vlu-split-head-left">
+                <h2 className="vlu-section-title">Ba dự án phần cứng tiêu biểu</h2>
+              </div>
+              <div className="vlu-split-head-right">
+                <p className="vlu-section-lead">
+                  Mỗi nguyên mẫu đều đi qua đủ bốn chặng: tính toán mạch nguyên lý, đặt gia công PCB, tự hàn linh kiện dán và đo kiểm ngoài hiện trường.
                 </p>
               </div>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', alignItems: 'flex-end' }}>
-                <span className="vlu-badge-tag" style={{ borderColor: 'var(--accent)', color: 'var(--accent)', background: 'var(--accent-subtle)' }}>
-                  KỸ SƯ ĐTVT • HUSC
-                </span>
-                <span className="vlu-badge-tag">
-                  CỬ NHÂN TÂM LÝ • VLU
-                </span>
-              </div>
             </div>
 
-            {/* 4 Pillars Grid */}
-            <div className="psych-grid">
-              {/* Pillar 01 */}
-              <div className="psych-card">
+            <div className="vlu-projects-grid">
+              <article className="vlu-project-card">
                 <div>
-                  <span className="psych-card-tag">TRỤ CỘT 01 • NHẬN THỨC &amp; THẦN KINH</span>
-                  <h3>Tâm Lý Học Nhận Thức &amp; Thần Kinh</h3>
+                  <span className="vlu-flag-ribbon">Giám sát môi trường</span>
+                  <h3>Trạm Quan Trắc Môi Trường Chạy Pin Năng Lượng Mặt Trời</h3>
                   <p>
-                    Nghiên cứu cơ chế tiếp nhận kích thích, sự chú ý (Attention), trí nhớ và tư duy của con người. Phân tích tác động của áp lực công việc kỹ thuật cao, căng thẳng thần kinh và hội chứng kiệt sức (Burnout) đến hiệu suất nhận thức.
+                    Thiết bị đặt ngoài trời đo nhiệt độ, độ ẩm và bụi mịn PM2.5 theo chu kỳ. Để kéo dài thời gian chạy pin, mạch dùng MOSFET ngắt hoàn toàn nguồn khối cảm biến trước khi ESP32 vào chế độ ngủ sâu (Deep-sleep).
                   </p>
+                  <ul className="vlu-project-points">
+                    <li>Bo mạch 2 lớp kích thước 70×50 mm đặt trong vỏ hộp kín bụi nước chuẩn IP65.</li>
+                    <li>Dòng chờ toàn mạch giảm xuống mức vài chục µA khi ngắt tải cảm biến.</li>
+                    <li>Tự động gửi cảnh báo qua Telegram Bot khi chỉ số bụi vượt ngưỡng cài đặt.</li>
+                  </ul>
                 </div>
-                <div className="psych-tags-list">
-                  <span className="psych-tag-pill">Nhận Thức Học</span>
-                  <span className="psych-tag-pill">Cơ Chế Chú Ý</span>
-                  <span className="psych-tag-pill">Xử Lý Thông Tin</span>
-                  <span className="psych-tag-pill">Stress &amp; Burnout</span>
+                <div className="vlu-project-footer-spec">
+                  ESP32 / FreeRTOS / MQTT TLS / Solar + Li-ion
                 </div>
-              </div>
+              </article>
 
-              {/* Pillar 02 */}
-              <div className="psych-card">
+              <article className="vlu-project-card">
                 <div>
-                  <span className="psych-card-tag">TRỤ CỘT 02 • SINH TRẮC HỌC &amp; CẢM BIẾN</span>
-                  <h3>Sinh Trắc Học Thần Kinh &amp; Cảm Biến Sinh Học</h3>
+                  <span className="vlu-flag-ribbon vlu-flag-ribbon--navy">Thu thập tín hiệu</span>
+                  <h3>Bo Mạch Đọc Tín Hiệu Tương Tự Biên Độ Nhỏ (mV)</h3>
                   <p>
-                    Giao thoa trực tiếp với chuyên môn Điện tử: Khai thác cảm biến đo biến thiên nhịp tim (HRV), phản ứng dẫn truyền da (GSR) và tín hiệu sóng não (EEG) bằng mạch tương tự độ nhiễu thấp nhằm lượng hóa trạng thái cảm xúc khách quan.
+                    Mạch tiền khuếch đại chuyên đọc tín hiệu cảm biến sinh học và công nghiệp vốn rất dễ bị nhấn chìm bởi nhiễu nguồn lưới 50 Hz. Toàn bộ vùng tương tự được tách mặt mass và cấp nguồn cách ly riêng.
                   </p>
+                  <ul className="vlu-project-points">
+                    <li>Khuếch đại vi sai CMRR cao kết hợp tầng lọc thông dải tích cực triệt nhiễu 50 Hz.</li>
+                    <li>Cách ly nguồn DC-DC giảm thiểu nhiễu vòng mass (ground loop) và tăng an toàn đo.</li>
+                    <li>Đẩy luồng mẫu ADC tốc độ ổn định lên máy tính qua cổng USB CDC.</li>
+                  </ul>
                 </div>
-                <div className="psych-tags-list">
-                  <span className="psych-tag-pill">HRV Biofeedback</span>
-                  <span className="psych-tag-pill">GSR Resistance</span>
-                  <span className="psych-tag-pill">Tín Hiệu Sinh Học</span>
-                  <span className="psych-tag-pill">Đo Đạc Cảm Xúc</span>
+                <div className="vlu-project-footer-spec">
+                  STM32 Cortex-M4 / Altium 2-Layer / Active Bandpass
                 </div>
-              </div>
+              </article>
 
-              {/* Pillar 03 */}
-              <div className="psych-card">
+              <article className="vlu-project-card">
                 <div>
-                  <span className="psych-card-tag">TRỤ CỘT 03 • TƯƠNG TÁC NGƯỜI - MÁY</span>
-                  <h3>Tương Tác Người - Máy &amp; Sức Khỏe Số</h3>
+                  <span className="vlu-flag-ribbon">Truyền thông LoRa</span>
+                  <h3>Node Thu Phát LoRa 433 MHz Cho Khu Vực Che Chắn</h3>
                   <p>
-                    Thiết kế công nghệ và thiết bị phần cứng hướng tới con người (Human-Centered Design). Giảm thiểu áp lực nhận thức (Cognitive Overload), ngăn ngừa bẫy nghiện thuật toán (Dopamine Loop) và tạo dựng không gian công nghệ bình an.
+                    Giải bài toán truyền dữ liệu cảm biến ở nơi không có WiFi hoặc sóng 4G chập chờn. Nhờ điều chế trải phổ CSS của IC Semtech SX1278, node vẫn giải điều chế được gói tin dưới mức nhiễu nền (SNR âm).
                   </p>
+                  <ul className="vlu-project-points">
+                    <li>Đường truyền RF tính toán trở kháng chuẩn 50 Ω trên nền FR-4 hạn chế phản xạ sóng.</li>
+                    <li>Cự ly đo thực tế đạt khoảng 2,5 km trong môi trường nhà cửa che chắn.</li>
+                    <li>Điều chỉnh linh hoạt hệ số trải phổ SF7 – SF12 theo cự ly và tốc độ gói tin.</li>
+                  </ul>
                 </div>
-                <div className="psych-tags-list">
-                  <span className="psych-tag-pill">HCI Vị Nhân Sinh</span>
-                  <span className="psych-tag-pill">UX Psychology</span>
-                  <span className="psych-tag-pill">Digital Well-being</span>
-                  <span className="psych-tag-pill">Giảm Quá Tải Não</span>
+                <div className="vlu-project-footer-spec">
+                  Semtech SX1278 / 433 MHz / 50 Ω Microstrip / Star Network
                 </div>
-              </div>
-
-              {/* Pillar 04 */}
-              <div className="psych-card">
-                <div>
-                  <span className="psych-card-tag">TRỤ CỘT 04 • THAM VẤN &amp; TINH THẦN AMDG</span>
-                  <h3>Tham Vấn Tâm Lý &amp; Tinh Thần AMDG</h3>
-                  <p>
-                    Rèn luyện kỹ năng lắng nghe chủ động, thấu cảm không phán xét, đồng hành cùng người trẻ và cộng đồng trước những áp lực hiện sinh. Kết hợp khoa học tâm lý với tinh thần AMDG phụng sự và lan tỏa tình yêu thương.
-                  </p>
-                </div>
-                <div className="psych-tags-list">
-                  <span className="psych-tag-pill">Lắng Nghe Chủ Động</span>
-                  <span className="psych-tag-pill">Thấu Cảm</span>
-                  <span className="psych-tag-pill">Sức Khỏe Tâm Thần</span>
-                  <span className="psych-tag-pill">Đồng Hành AMDG</span>
-                </div>
-              </div>
+              </article>
             </div>
+          </div>
+        </section>
 
-            {/* Synergy Cross-Disciplinary Showcase */}
-            <div className="psych-synergy-banner">
-              <div className="psych-synergy-content">
-                <span className="spec-label" style={{ color: 'var(--psych-teal)' }}>
-                  DỰ ÁN GIAO THOA KỸ THUẬT &amp; TÂM LÝ HỌC
-                </span>
-                <h3 style={{ marginTop: '0.5rem' }}>Thiết Bị Phản Hồi Sinh Học Biofeedback Hỗ Trợ Điều Hòa Căng Thẳng</h3>
+        {/* ================================================================
+            SECTION 5: Golden-Amber Stepped Interdisciplinary Banner
+           ================================================================ */}
+        <section className="vlu-amber-band" id="psychology">
+          <div className="vlu-container">
+            <div className="vlu-amber-grid">
+              <div className="vlu-amber-content">
+                <h2>Vì sao một kỹ sư phần cứng lại đi học Tâm lý học?</h2>
                 <p>
-                  Sự kết hợp giữa vi điều khiển nhúng công suất thấp (STM32/ESP32), cảm biến quang học PPG đọc biến thiên nhịp tim (HRV) và kỹ thuật điều hòa hệ thần kinh tự chủ (Autonomic Nervous System).
+                  Căng thẳng không chỉ nằm trong suy nghĩ — nó để lại dấu vết sinh học đo được ngay trên nhịp tim và độ dẫn điện của làn da. Tại Khoa Xã hội và Nhân văn (ĐH Văn Lang), tôi tìm cách đưa kỹ thuật cảm biến nhúng vào việc theo dõi căng thẳng và hỗ trợ tự điều hòa cảm xúc.
                 </p>
-                <ul className="psych-synergy-points">
-                  <li>Trích xuất dữ liệu độ lệch chuẩn nhịp đập (RMSSD) theo thời gian thực để nhận diện mức độ stress.</li>
-                  <li>Hướng dẫn nhịp thở cộng hưởng (Resonance Frequency Breathing) thông qua rung xúc giác dịu êm.</li>
-                  <li>Mục tiêu ứng dụng: Hỗ trợ người học tập và làm việc kỹ thuật cao duy trì sự tập trung và điềm tĩnh.</li>
-                </ul>
-              </div>
-
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', justifyContent: 'center' }}>
-                <div style={{ background: 'var(--surface-muted)', padding: '1.5rem', borderRadius: 'var(--radius-lg)', border: '1px solid var(--surface-border)' }}>
-                  <h4 style={{ fontSize: '16px', marginBottom: '0.5rem', color: 'var(--text-primary)' }}>
-                    Học Tập Tại Đại Học Văn Lang (VLU)
-                  </h4>
-                  <p style={{ fontSize: '14px', lineHeight: '22px', color: 'var(--text-secondary)', marginBottom: '1rem' }}>
-                    Môi trường đào tạo nhân văn, năng động giúp tôi xây dựng nền tảng lý thuyết tâm lý vững chắc, từ tâm lý học phát triển đến tâm lý học thần kinh và phương pháp đo nghiệm định lượng.
-                  </p>
-                  <Link href="/psychology/" className="btn-psych">
-                    Khám Phá Chuyên Trang Tâm Lý Học →
+                <div className="vlu-amber-actions">
+                  <Link href="/psychology/" className="vlu-flag-btn vlu-flag-btn--navy">
+                    Đọc hành trình Tâm lý học tại VLU
                   </Link>
                 </div>
               </div>
+
+              <div className="vlu-amber-showcase-card">
+                <VluGeoCornerPattern stroke="#febd25" position="top-right" />
+                <span className="vlu-flag-ribbon vlu-flag-ribbon--amber">Hướng nghiên cứu liên ngành</span>
+                <h3>Nguyên mẫu Phản hồi Sinh học (Biofeedback) Hỗ trợ Điều hòa Căng thẳng</h3>
+                <p>
+                  Kết hợp vi điều khiển công suất thấp (STM32/ESP32) với cảm biến quang học PPG và điện cực đo da để theo dõi biến thiên nhịp tim, sau đó dẫn nhịp thở chậm bằng phản hồi rung nhẹ trên tay.
+                </p>
+                <div className="vlu-amber-metrics">
+                  <div>
+                    <span className="vlu-amber-metric-val">HRV / RMSSD</span>
+                    <span className="vlu-amber-metric-desc">Tính từ chuỗi khoảng nhịp R-R liên tiếp, phản ánh hoạt động phó giao cảm</span>
+                  </div>
+                  <div>
+                    <span className="vlu-amber-metric-val">GSR / EDA</span>
+                    <span className="vlu-amber-metric-desc">Đo biến đổi độ dẫn điện da khi hệ thần kinh giao cảm kích thích</span>
+                  </div>
+                  <div>
+                    <span className="vlu-amber-metric-val">Thở cộng hưởng</span>
+                    <span className="vlu-amber-metric-desc">Gợi nhịp hít thở chậm quanh 6 nhịp/phút qua rung xúc giác dịu nhẹ</span>
+                  </div>
+                </div>
+                <span className="vlu-stepped-notch-1" aria-hidden="true" />
+                <span className="vlu-stepped-notch-2" aria-hidden="true" />
+              </div>
             </div>
           </div>
         </section>
 
-        {/* Journal & Field Notes: Blog Section */}
-        <section className="journal-section" id="blog-insights">
-          <div className="container">
-            <div className="editorial-layout" style={{ marginBottom: '2rem' }}>
-              <div className="section-label-col">
-                <span className="section-num">05 / NHẬT KÝ &amp; GÓC NHÌN</span>
-                <h2 className="section-heading-editorial">Nhật Ký &amp; Góc Nhìn</h2>
+        {/* ================================================================
+            SECTION 6: Academic Ideals Pair
+           ================================================================ */}
+        <section className="vlu-section vlu-section--ice">
+          <div className="vlu-container">
+            <div className="vlu-split-head">
+              <div className="vlu-split-head-left">
+                <h2 className="vlu-section-title">Hai mái trường, một điểm gặp nhau</h2>
+              </div>
+              <div className="vlu-split-head-right">
+                <p className="vlu-section-lead">
+                  Một bên cho tôi cách đặt câu hỏi chính xác bằng toán và mạch điện; một bên cho tôi cách lắng nghe con người trước khi nghĩ đến giải pháp.
+                </p>
+              </div>
+            </div>
+
+            <div className="vlu-ideals-top">
+              <div className="vlu-authority-card vlu-authority-card--navy">
+                <VluGeoCornerPattern stroke="#ffffff" position="bottom-right" />
+                <div className="vlu-authority-card-content">
+                  <h3>Trường Đại học Khoa học, Đại học Huế (HUSC)</h3>
+                  <p>
+                    Tại Khoa Điện, Điện tử và Công nghệ vật liệu, tôi được học cách nhìn thẳng vào bản chất vật lý của tín hiệu, không ngại sửa lỗi từng chân linh kiện và tôn trọng độ tin cậy thực tế của mỗi thiết bị trước khi xuất xưởng.
+                  </p>
+                </div>
+              </div>
+
+              <div className="vlu-authority-card vlu-authority-card--crimson">
+                <VluGeoCornerPattern stroke="#ffffff" position="bottom-right" />
+                <div className="vlu-authority-card-content">
+                  <h3>Trường Đại học Văn Lang (VLU) &amp; Tinh thần A.M.D.G</h3>
+                  <p>
+                    Tại Khoa Xã hội và Nhân văn, hệ giá trị cốt lõi &quot;Đạo đức – Ý chí – Sáng tạo&quot; của Văn Lang gặp gỡ tinh thần A.M.D.G mà tôi theo đuổi: học để hiểu người hơn, làm việc tử tế hơn và để tri thức phục vụ điều tốt đẹp.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Quiet 4-Column Index into Deep Psychology Page */}
+            <div className="vlu-focus-index">
+              <Link href="/psychology/#vlu-study" className="vlu-focus-index-item">
+                <h3>Nhận thức &amp; Thần kinh</h3>
+                <p>Sự chú ý, trí nhớ, quá tải thông tin và tình trạng kiệt sức (Burnout) ở người làm kỹ thuật.</p>
+              </Link>
+              <Link href="/psychology/#interdisciplinary" className="vlu-focus-index-item">
+                <h3>Tâm sinh lý học</h3>
+                <p>Quan sát phản ứng căng thẳng qua chỉ số HRV (RMSSD) và độ dẫn điện da (GSR/EDA).</p>
+              </Link>
+              <Link href="/psychology/#interdisciplinary" className="vlu-focus-index-item">
+                <h3>Tương tác Người – Máy</h3>
+                <p>Thiết kế công nghệ tĩnh lặng, tránh vòng lặp kích thích Dopamine và giữ sự tập trung.</p>
+              </Link>
+              <Link href="/psychology/#bookshelf" className="vlu-focus-index-item">
+                <h3>Tủ sách Tâm lý học</h3>
+                <p>Ghi chú cá nhân từ những cuốn sách nền tảng của Viktor Frankl, Daniel Kahneman và Bessel van der Kolk.</p>
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* ================================================================
+            SECTION 7: Journal & Field Notes
+           ================================================================ */}
+        <section className="vlu-section vlu-section--white" id="blog-insights">
+          <div className="vlu-container">
+            <div className="vlu-split-head">
+              <div className="vlu-split-head-left">
+                <h2 className="vlu-section-title">Nhật ký kỹ thuật &amp; Suy tư AMDG</h2>
               </div>
               <div>
-                <p className="editorial-lead" style={{ marginBottom: 0 }}>
-                  Những ghi chép thực địa về kỹ thuật, bài học từ những lần nổ mạch và những phút lắng đọng tâm hồn.
-                </p>
+                <a
+                  href="https://amdg-ad-majorem-dei-gloriam.notion.site/30501?v=a6d58564694e83b2aaf108ac39b94ef4"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="vlu-seemore-btn"
+                >
+                  <span>Đọc toàn bộ trên Notion</span>
+                  <span className="vlu-seemore-arrow">
+                    <VluChevronRight />
+                  </span>
+                </a>
               </div>
             </div>
 
-            <div className="journal-grid">
-              {/* Entry 01 */}
-              <div className="journal-card">
-                <div>
-                  <span className="journal-date">GÓC NHÌN • ĐỨC TIN &amp; CUỘC SỐNG</span>
+            <div className="vlu-news-layout">
+              <article className="vlu-news-featured">
+                <VluGeoCornerPattern stroke="#ffe2a9" position="bottom-right" />
+                <div style={{ position: 'relative', zIndex: 1 }}>
+                  <span className="vlu-flag-ribbon">Đức tin &amp; Cuộc sống</span>
                   <h3>Lắng Nghe Tiếng Chúa Giữa Những Dòng Code Và Mạch Điện</h3>
                   <p>
-                    Làm sao để tìm thấy sự tĩnh tại khi đứng trước áp lực của những dự án khó nhằn và những lỗi hệ thống chưa thể giải mã.
+                    Có những tối mạch cấp nguồn mãi không lên, lỗi firmware tìm suốt mấy tiếng vẫn bặt vô âm tín. Bài viết ghi lại cách tôi học dừng lại vài phút giữa guồng áp lực, giữ lòng bình tĩnh và nhìn lại lý do mình chọn công việc này.
                   </p>
                 </div>
-                <a
-                  href="https://amdg-ad-majorem-dei-gloriam.notion.site/30501?v=a6d58564694e83b2aaf108ac39b94ef4"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="journal-link"
-                >
-                  Đọc bài viết trên Notion →
-                </a>
-              </div>
+                <div style={{ position: 'relative', zIndex: 1 }}>
+                  <a
+                    href="https://amdg-ad-majorem-dei-gloriam.notion.site/30501?v=a6d58564694e83b2aaf108ac39b94ef4"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="vlu-seemore-btn vlu-seemore-btn--light"
+                  >
+                    <span>Đọc bài viết này</span>
+                    <span className="vlu-seemore-arrow">
+                      <VluChevronRight />
+                    </span>
+                  </a>
+                </div>
+              </article>
 
-              {/* Entry 02 */}
-              <div className="journal-card">
-                <div>
-                  <span className="journal-date">GÓC NHÌN • NỀN TẢNG KỸ THUẬT</span>
-                  <h3>Lộ Trình Học Điện Tử Viễn Thông Cho Người Mới Bắt Đầu</h3>
+              <div className="vlu-news-list">
+                <article className="vlu-news-row">
+                  <span className="vlu-cat-label">Tự học điện tử</span>
+                  <a
+                    href="https://amdg-ad-majorem-dei-gloriam.notion.site/30501?v=a6d58564694e83b2aaf108ac39b94ef4"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="vlu-news-link-heading"
+                  >
+                    <h3>Lộ Trình Học Điện Tử - Viễn Thông Cho Người Mới Bắt Đầu</h3>
+                  </a>
                   <p>
-                    Từ phân tích toán lý đến làm chủ mỏ hàn và phần mềm thiết kế mạch: hướng dẫn những bước đi đầu tiên không bị ngợp.
+                    Nên học gì trước giữa giải tích mạch, đọc datasheet, hàn linh kiện và lập trình vi điều khiển để đi chắc từng bước mà không bị quá tải.
                   </p>
-                </div>
-                <a
-                  href="https://amdg-ad-majorem-dei-gloriam.notion.site/30501?v=a6d58564694e83b2aaf108ac39b94ef4"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="journal-link"
-                >
-                  Đọc bài viết trên Notion →
-                </a>
-              </div>
+                </article>
 
-              {/* Entry 03 */}
-              <div className="journal-card">
-                <div>
-                  <span className="journal-date">GÓC NHÌN • THỰC CHIẾN PHẦN CỨNG</span>
-                  <h3>Những Lỗi &quot;Xương Máu&quot; Khi Thiết Kế Bo Mạch PCB Đầu Tay</h3>
+                <article className="vlu-news-row">
+                  <span className="vlu-cat-label">Kinh nghiệm PCB</span>
+                  <a
+                    href="https://amdg-ad-majorem-dei-gloriam.notion.site/30501?v=a6d58564694e83b2aaf108ac39b94ef4"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="vlu-news-link-heading"
+                  >
+                    <h3>Những Lỗi &quot;Xương Máu&quot; Khi Thiết Kế Bo Mạch PCB Đầu Tay</h3>
+                  </a>
                   <p>
-                    Độ dày đường mạch (Trace Width), phân bổ tụ thoát nhiễu và bài học về việc đọc kỹ Datasheet trước khi đặt gia công.
+                    Tính thiếu độ rộng đường nguồn, quên đặt tụ bypass sát chân IC hay nhầm thứ tự chân linh kiện — tổng hợp những lỗi hay gặp nhất trước khi xuất Gerber.
                   </p>
-                </div>
-                <a
-                  href="https://amdg-ad-majorem-dei-gloriam.notion.site/30501?v=a6d58564694e83b2aaf108ac39b94ef4"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="journal-link"
-                >
-                  Đọc bài viết trên Notion →
-                </a>
+                </article>
+
+                <article className="vlu-news-row">
+                  <span className="vlu-cat-label">Tâm lý học Văn Lang</span>
+                  <Link href="/psychology/" className="vlu-news-link-heading">
+                    <h3>Khi Kỹ Sư Phần Cứng Ngồi Giảng Đường Tâm Lý Học</h3>
+                  </Link>
+                  <p>
+                    Những điều tôi học được tại Đại học Văn Lang về cách não bộ xử lý căng thẳng, thói quen số và cách ứng dụng vào thiết kế phần cứng.
+                  </p>
+                </article>
               </div>
             </div>
           </div>
         </section>
 
-        {/* Contact Terminal & Rack */}
-        <section className="contact-terminal-section" id="contact">
-          <div className="container">
-            <div className="terminal-contact-box">
-              <div className="contact-left">
-                <span className="section-num">06 / LIÊN HỆ &amp; HỢP TÁC</span>
-                <h3>Kết Nối &amp; Hợp Tác Kỹ Thuật &amp; Tâm Lý</h3>
+        {/* ================================================================
+            SECTION 8: Pre-Footer Contact & Directory
+           ================================================================ */}
+        <section className="vlu-section vlu-section--ice" id="contact">
+          <div className="vlu-container">
+            <div className="vlu-contact-grid">
+              <div className="vlu-contact-intro">
+                <h2 className="vlu-section-title">Trò chuyện hoặc cùng làm một điều hay</h2>
                 <p>
-                  Tôi luôn sẵn lòng trao đổi cùng bạn về các giải pháp thiết kế mạch, đề tài nghiên cứu tâm lý học nhận thức, giao lưu cùng cộng đồng sinh viên HUSC, VLU hoặc định hướng kết hợp liên ngành.
+                  Nếu bạn cần trao đổi về thiết kế mạch PCB, lập trình nhúng STM32/ESP32, đề tài giao thoa giữa cảm biến sinh học và tâm lý học, hay đơn giản là đồng môn HUSC – VLU muốn kết nối, hãy gửi cho tôi một email.
                 </p>
-                <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', alignItems: 'center' }}>
-                  <a href="mailto:tuananhqhvl777@gmail.com" className="btn-solid">
+                <div className="vlu-contact-actions">
+                  <a href="mailto:tuananhqhvl777@gmail.com" className="vlu-flag-btn">
                     tuananhqhvl777@gmail.com
                   </a>
+                  <CopyEmailButton />
                   <a
                     href="/document/CV_Nguyen_Tuan_Anh_NTABLP.pdf"
                     download="CV_Nguyen_Tuan_Anh_NTABLP.pdf"
-                    className="btn-wire"
+                    className="vlu-seemore-btn"
                     title="Tải CV Nguyễn Tuấn Anh (PDF)"
                   >
-                    Tải CV / Hồ Sơ (PDF) ↓
+                    <span>Tải CV / Hồ sơ (PDF)</span>
+                    <span className="vlu-seemore-arrow">
+                      <VluChevronRight />
+                    </span>
                   </a>
                 </div>
               </div>
 
-              <div className="social-rack">
-                <span className="social-rack-label">MẠNG XÃ HỘI &amp; GIAN HÀNG CHÍNH THỨC</span>
+              <div className="vlu-directory-list" aria-label="Danh mục kênh kết nối chính thức">
                 <a
                   href="/document/CV_Nguyen_Tuan_Anh_NTABLP.pdf"
                   download="CV_Nguyen_Tuan_Anh_NTABLP.pdf"
-                  className="social-pill-link"
-                  style={{ color: 'var(--accent)', fontWeight: 600 }}
+                  className="vlu-directory-row"
                 >
-                  <span>Hồ Sơ Năng Lực / CV (PDF)</span>
+                  <span className="vlu-directory-title">Hồ sơ năng lực / CV (PDF)</span>
+                  <span className="vlu-directory-sub">Tải bản chính thức</span>
+                  <span className="vlu-directory-plus" aria-hidden="true">+</span>
                 </a>
-                <a href="https://ta.tuananhhusc.id.vn/ntashop/" target="_blank" rel="noopener noreferrer" className="social-pill-link">
-                  <span>Website NTAShop</span>
+                <a
+                  href="https://ta.tuananhhusc.id.vn/ntashop/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="vlu-directory-row"
+                >
+                  <span className="vlu-directory-title">Website NTAShop</span>
+                  <span className="vlu-directory-sub">Cửa hàng chính thức</span>
+                  <span className="vlu-directory-plus" aria-hidden="true">+</span>
                 </a>
-                <a href="https://www.tiktok.com/@ntablp" target="_blank" rel="noopener noreferrer" className="social-pill-link">
-                  <span>TikTok @ntablp</span>
+                <a
+                  href="https://shopee.vn/ntablp"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="vlu-directory-row"
+                >
+                  <span className="vlu-directory-title">Gian hàng Shopee</span>
+                  <span className="vlu-directory-sub">shopee.vn/ntablp</span>
+                  <span className="vlu-directory-plus" aria-hidden="true">+</span>
                 </a>
-                <a href="https://shopee.vn/ntablp" target="_blank" rel="noopener noreferrer" className="social-pill-link">
-                  <span>Shopee ntablp</span>
+                <a
+                  href="https://www.facebook.com/ntablp/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="vlu-directory-row"
+                >
+                  <span className="vlu-directory-title">Facebook NTABLP</span>
+                  <span className="vlu-directory-sub">Cập nhật thường ngày</span>
+                  <span className="vlu-directory-plus" aria-hidden="true">+</span>
                 </a>
-                <a href="https://www.facebook.com/ntablp/" target="_blank" rel="noopener noreferrer" className="social-pill-link">
-                  <span>Facebook NTABLP</span>
+                <a
+                  href="https://youtube.com/@ntablp"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="vlu-directory-row"
+                >
+                  <span className="vlu-directory-title">YouTube Channel</span>
+                  <span className="vlu-directory-sub">@ntablp</span>
+                  <span className="vlu-directory-plus" aria-hidden="true">+</span>
                 </a>
-                <a href="https://youtube.com/@ntablp" target="_blank" rel="noopener noreferrer" className="social-pill-link">
-                  <span>YouTube Channel</span>
+                <a
+                  href="https://open.spotify.com/show/1CJ734ibjh3QUkYg8kS63b"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="vlu-directory-row"
+                >
+                  <span className="vlu-directory-title">Spotify Podcast</span>
+                  <span className="vlu-directory-sub">Góc chia sẻ &amp; lắng nghe</span>
+                  <span className="vlu-directory-plus" aria-hidden="true">+</span>
                 </a>
-                <a href="https://open.spotify.com/show/1CJ734ibjh3QUkYg8kS63b" target="_blank" rel="noopener noreferrer" className="social-pill-link">
-                  <span>Spotify Podcast</span>
+                <a
+                  href="https://www.tiktok.com/@ntablp"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="vlu-directory-row"
+                >
+                  <span className="vlu-directory-title">TikTok @ntablp</span>
+                  <span className="vlu-directory-sub">Video ngắn</span>
+                  <span className="vlu-directory-plus" aria-hidden="true">+</span>
                 </a>
               </div>
             </div>
@@ -656,41 +690,7 @@ export default function HomePage() {
         </section>
       </main>
 
-      {/* Precision Footer */}
-      <footer className="footer-precision">
-        <div className="footer-precision-content">
-          <div>
-            <span>NTABLP • NGUYỄN TUẤN ANH &copy; 2026 • ĐH KHOA HỌC HUẾ (HUSC) &amp; ĐH VĂN LANG (VLU)</span>
-          </div>
-          <ul className="footer-precision-links">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">Profile</a></li>
-            <li><a href="#skills">Capabilities</a></li>
-            <li><a href="#projects">Dossiers</a></li>
-            <li><a href="#psychology">Psychology</a></li>
-            <li><Link href="/course/">Course Lab</Link></li>
-            <li>
-              <a
-                href="/document/CV_Nguyen_Tuan_Anh_NTABLP.pdf"
-                download="CV_Nguyen_Tuan_Anh_NTABLP.pdf"
-                style={{ color: 'var(--color-primary-light)', fontWeight: 600 }}
-                title="Tải CV Nguyễn Tuấn Anh (PDF)"
-              >
-                Tải CV (PDF)
-              </a>
-            </li>
-            <li>
-              <a
-                href="https://amdg-ad-majorem-dei-gloriam.notion.site/30501?v=a6d58564694e83b2aaf108ac39b94ef4"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Blog AMDG
-              </a>
-            </li>
-          </ul>
-        </div>
-      </footer>
+      <SiteFooter />
     </>
   );
 }

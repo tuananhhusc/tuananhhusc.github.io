@@ -1,11 +1,11 @@
 {
   "name": "NTABLP | Nguyễn Tuấn Anh",
   "short_name": "NTABLP",
-  "description": "Kỹ sư Điện tử Viễn thông (HUSC) & Nghiên cứu Tâm lý học (VLU)",
+  "description": "Kỹ sư Điện tử - Viễn thông (HUSC) & Sinh viên Tâm lý học (VLU)",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#2563eb",
+  "theme_color": "#d72134",
   "icons": [
     {
       "src": "/image/favicon.svg",

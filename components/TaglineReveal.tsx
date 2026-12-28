@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 
 export default function TaglineReveal({ text, kicker }: { text: string; kicker: string }) {
   const containerRef = useRef<HTMLParagraphElement>(null);
@@ -20,8 +20,7 @@ export default function TaglineReveal({ text, kicker }: { text: string; kicker: 
       const rect = containerRef.current.getBoundingClientRect();
       const windowHeight = window.innerHeight;
 
-      if (rect.top < windowHeight * 0.82) {
-        // Progressive reveal
+      if (rect.top < windowHeight * 0.85) {
         const interval = setInterval(() => {
           setRevealedCount((prev) => {
             if (prev >= words.length) {
@@ -30,7 +29,7 @@ export default function TaglineReveal({ text, kicker }: { text: string; kicker: 
             }
             return prev + 1;
           });
-        }, 40);
+        }, 35);
         window.removeEventListener('scroll', handleScroll);
       }
       ticking = false;
@@ -55,12 +54,12 @@ export default function TaglineReveal({ text, kicker }: { text: string; kicker: 
         <span className="tagline-reveal-kicker">{kicker}</span>
         <p className="tagline-reveal-text" ref={containerRef}>
           {words.map((word, index) => (
-            <span
-              key={index}
-              className={`word ${index < revealedCount ? 'revealed' : ''}`}
-            >
-              {word}{' '}
-            </span>
+            <Fragment key={index}>
+              <span className={`word ${index < revealedCount ? 'revealed' : ''}`}>
+                {word}
+              </span>
+              {index < words.length - 1 ? ' ' : ''}
+            </Fragment>
           ))}
         </p>
       </div>

@@ -1,21 +1,46 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+>
   <url>
     <loc>https://ta.tuananhhusc.id.vn/</loc>
-    <lastmod>2026-11-14</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://ta.tuananhhusc.id.vn/course/</loc>
-    <lastmod>2026-11-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://ta.tuananhhusc.id.vn/image/og-home.jpg</image:loc>
+      <image:title>Nguyễn Tuấn Anh (NTABLP) — Điện tử - Viễn thông (HUSC) &amp; Tâm lý học (VLU)</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ta.tuananhhusc.id.vn/image/profile.webp</image:loc>
+      <image:title>Chân dung Nguyễn Tuấn Anh (NTABLP)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://ta.tuananhhusc.id.vn/psychology/</loc>
-    <lastmod>2026-11-14</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://ta.tuananhhusc.id.vn/image/og-psychology.jpg</image:loc>
+      <image:title>Tâm lý học từ góc nhìn người làm kỹ thuật — Nguyễn Tuấn Anh (VLU)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ta.tuananhhusc.id.vn/course/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://ta.tuananhhusc.id.vn/image/og-course.jpg</image:loc>
+      <image:title>Khóa học thiết kế mạch in Altium PCB &amp; lập trình STM32 — NTABLP</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ta.tuananhhusc.id.vn/document/CV_Nguyen_Tuan_Anh_NTABLP.pdf</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
 </urlset>

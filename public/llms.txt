@@ -1,0 +1,19 @@
+# NTABLP — Nguyễn Tuấn Anh
+
+> Website cá nhân và không gian học thuật của Nguyễn Tuấn Anh (NTABLP): Kỹ sư Công nghệ kỹ thuật Điện tử - Viễn thông (Trường Đại học Khoa học, Đại học Huế — HUSC) và Sinh viên ngành Tâm lý học (Khoa Xã hội và Nhân văn, Trường Đại học Văn Lang — VLU). Tôn chỉ sống: A.M.D.G (Ad Majorem Dei Gloriam — Cho vinh danh Chúa hơn).
+
+## Các trang chính
+- [Trang chủ NTABLP](https://ta.tuananhhusc.id.vn/): Tổng quan hồ sơ kỹ thuật phần cứng (Altium PCB, STM32, ESP32, LoRa), dự án thực nghiệm, hướng nghiên cứu liên ngành và nhật ký AMDG.
+- [Tâm lý học tại ĐH Văn Lang](https://ta.tuananhhusc.id.vn/psychology/): Ghi chép học tập tại Khoa Xã hội và Nhân văn (VLU), điểm gặp giữa cảm biến sinh học (PPG/HRV RMSSD, GSR/EDA) với tâm lý học nhận thức, công nghệ tĩnh lặng (Calm Tech) và tủ sách nền tảng.
+- [Khóa học Altium PCB & STM32](https://ta.tuananhhusc.id.vn/course/): Lộ trình thực hành 8 tuần từ đọc datasheet, vẽ PCB 2–4 lớp, đặt gia công, hàn linh kiện SMD đến lập trình ARM STM32 & FreeRTOS.
+- [Hồ sơ năng lực / CV (PDF)](https://ta.tuananhhusc.id.vn/document/CV_Nguyen_Tuan_Anh_NTABLP.pdf): Bản CV chính thức 1 trang A4.
+
+## Liên hệ & Kênh chính thức
+- Email: tuananhqhvl777@gmail.com
+- Blog AMDG (Notion): https://amdg-ad-majorem-dei-gloriam.notion.site/30501?v=a6d58564694e83b2aaf108ac39b94ef4
+- Cửa hàng NTAShop: https://ta.tuananhhusc.id.vn/ntashop/
+- YouTube: https://youtube.com/@ntablp
+- Spotify Podcast: https://open.spotify.com/show/1CJ734ibjh3QUkYg8kS63b
+- Facebook: https://www.facebook.com/ntablp/
+- TikTok: https://www.tiktok.com/@ntablp
+- Shopee: https://shopee.vn/ntablp

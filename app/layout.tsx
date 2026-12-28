@@ -1,20 +1,27 @@
 import type { Metadata, Viewport } from 'next';
-import { Manrope, Geist_Mono } from 'next/font/google';
+import { Be_Vietnam_Pro, IBM_Plex_Sans, Geist_Mono } from 'next/font/google';
 import './globals.css';
 import BackToTop from '@/components/BackToTop';
 import ScrollReveal from '@/components/ScrollReveal';
 
-const manrope = Manrope({
+const beVietnamPro = Be_Vietnam_Pro({
   subsets: ['latin', 'vietnamese'],
   display: 'swap',
-  variable: '--font-manrope',
+  variable: '--font-display',
   weight: ['500', '600', '700', '800'],
+});
+
+const ibmPlexSans = IBM_Plex_Sans({
+  subsets: ['latin', 'vietnamese'],
+  display: 'swap',
+  variable: '--font-body',
+  weight: ['300', '400', '500', '600', '700'],
 });
 
 const geistMono = Geist_Mono({
   subsets: ['latin'],
   display: 'swap',
-  variable: '--font-geist-mono',
+  variable: '--font-mono',
   weight: ['400', '500', '600'],
 });
 
@@ -25,33 +32,45 @@ export const viewport: Viewport = {
   viewportFit: 'cover',
   themeColor: [
     { media: '(prefers-color-scheme: light)', color: '#ffffff' },
-    { media: '(prefers-color-scheme: dark)', color: '#0a0e17' },
+    { media: '(prefers-color-scheme: dark)', color: '#010433' },
   ],
 };
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://ta.tuananhhusc.id.vn'),
+  applicationName: 'NTABLP',
+  category: 'technology',
+  referrer: 'origin-when-cross-origin',
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: false,
+  },
   title: {
-    default: 'NTABLP | Nguyễn Tuấn Anh - Kỹ Sư ĐTVT (HUSC) & Tâm Lý Học (VLU)',
+    default: 'NTABLP | Nguyễn Tuấn Anh — Điện tử - Viễn thông (HUSC) & Tâm lý học (VLU)',
     template: '%s | NTABLP',
   },
   description:
-    'Hồ sơ kỹ thuật và nghiên cứu của Nguyễn Tuấn Anh (NTABLP) - Kỹ sư Điện tử Viễn thông (Đại học Khoa học Huế - HUSC) & Sinh viên Tâm lý học (Đại học Văn Lang - VLU). Thiết kế bo mạch PCB, hệ thống nhúng, viễn thông IoT, Psychophysiology và tinh thần AMDG.',
+    'Trang cá nhân của Nguyễn Tuấn Anh (NTABLP) — Kỹ sư Điện tử - Viễn thông (ĐH Khoa học, ĐH Huế) và sinh viên ngành Tâm lý học (Khoa Xã hội và Nhân văn, ĐH Văn Lang). Thiết kế PCB Altium, lập trình STM32/ESP32, LoRa, tâm sinh lý học và ghi chép AMDG.',
   keywords: [
     'NTABLP',
     'Nguyễn Tuấn Anh',
     'Đại học Khoa học Huế',
     'HUSC',
+    'Khoa Điện Điện tử và Công nghệ vật liệu',
     'Đại học Văn Lang',
     'VLU',
-    'Điện tử viễn thông',
+    'Khoa Xã hội và Nhân văn VLU',
+    'Điện tử Viễn thông',
     'Tâm lý học',
+    'Tâm sinh lý học',
     'Psychophysiology',
+    'HRV Biofeedback',
     'Thiết kế mạch PCB',
     'Altium Designer',
     'STM32',
     'ESP32',
-    'LoRaWAN',
+    'LoRa SX1278',
     'AMDG',
   ],
   authors: [{ name: 'Nguyễn Tuấn Anh', url: 'https://ta.tuananhhusc.id.vn' }],
@@ -59,6 +78,9 @@ export const metadata: Metadata = {
   publisher: 'Nguyễn Tuấn Anh',
   alternates: {
     canonical: 'https://ta.tuananhhusc.id.vn/',
+    languages: {
+      'vi-VN': 'https://ta.tuananhhusc.id.vn/',
+    },
   },
   robots: {
     index: true,
@@ -89,24 +111,33 @@ export const metadata: Metadata = {
     locale: 'vi_VN',
     url: 'https://ta.tuananhhusc.id.vn/',
     siteName: 'NTABLP • Nguyễn Tuấn Anh',
-    title: 'NTABLP | Nguyễn Tuấn Anh - Kỹ Sư ĐTVT (HUSC) & Tâm Lý Học (VLU)',
+    title: 'NTABLP | Nguyễn Tuấn Anh — Điện tử - Viễn thông (HUSC) & Tâm lý học (VLU)',
     description:
-      'Hồ sơ kỹ thuật và nghiên cứu của Nguyễn Tuấn Anh (NTABLP) - Kỹ sư Điện tử Viễn thông (HUSC) & Sinh viên Tâm lý học (VLU). Thiết kế bo mạch PCB, hệ thống nhúng, viễn thông IoT, Psychophysiology và tinh thần AMDG.',
+      'Trang cá nhân của Nguyễn Tuấn Anh (NTABLP) — Kỹ sư Điện tử - Viễn thông (HUSC) và sinh viên Tâm lý học (ĐH Văn Lang). Thiết kế PCB, lập trình nhúng STM32/ESP32, cảm biến sinh học và ghi chép AMDG.',
     images: [
       {
-        url: '/image/hero-image.jpg',
+        url: '/image/og-home.jpg',
         width: 1200,
-        height: 803,
-        alt: 'Nguyễn Tuấn Anh - Kỹ sư Điện tử Viễn thông (HUSC) & Tâm lý học (VLU)',
+        height: 630,
+        type: 'image/jpeg',
+        alt: 'Nguyễn Tuấn Anh (NTABLP) — Điện tử - Viễn thông (HUSC) & Tâm lý học (VLU)',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'NTABLP | Nguyễn Tuấn Anh - Kỹ Sư ĐTVT (HUSC) & Tâm Lý Học (VLU)',
+    creator: '@ntablp',
+    title: 'NTABLP | Nguyễn Tuấn Anh — Điện tử - Viễn thông (HUSC) & Tâm lý học (VLU)',
     description:
-      'Kỹ sư Điện tử Viễn thông (HUSC) & Sinh viên Tâm lý học (VLU). Nghiên cứu phần cứng nhúng và công nghệ vị nhân sinh.',
-    images: ['/image/hero-image.jpg'],
+      'Kỹ sư Điện tử - Viễn thông (ĐH Khoa học Huế) và sinh viên Tâm lý học (ĐH Văn Lang). Thiết kế PCB Altium, STM32/ESP32, cảm biến sinh học và ghi chép AMDG.',
+    images: [
+      {
+        url: '/image/og-home.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'Nguyễn Tuấn Anh (NTABLP) — Điện tử - Viễn thông (HUSC) & Tâm lý học (VLU)',
+      },
+    ],
   },
 };
 
@@ -118,23 +149,27 @@ const jsonLdData = {
       '@id': 'https://ta.tuananhhusc.id.vn/#person',
       name: 'Nguyễn Tuấn Anh',
       alternateName: 'NTABLP',
-      url: 'https://ta.tuananhhusc.id.vn',
-      image: 'https://ta.tuananhhusc.id.vn/image/profile.jpg',
+      url: 'https://ta.tuananhhusc.id.vn/',
+      email: 'mailto:tuananhqhvl777@gmail.com',
+      image: {
+        '@type': 'ImageObject',
+        url: 'https://ta.tuananhhusc.id.vn/image/profile.jpg',
+        width: 2048,
+        height: 2048,
+      },
       jobTitle: 'Hardware & Embedded Systems Engineer',
       description:
-        'Kỹ sư Điện tử Viễn thông (Đại học Khoa học Huế - HUSC) và Sinh viên Cử nhân Tâm lý học (Trường Đại học Văn Lang - VLU).',
-      alumnusOf: [
-        {
-          '@type': 'CollegeOrUniversity',
-          name: 'Trường Đại học Khoa học, Đại học Huế',
-          sameAs: 'https://husc.hueuni.edu.vn/',
-        },
-        {
-          '@type': 'CollegeOrUniversity',
-          name: 'Trường Đại học Văn Lang',
-          sameAs: 'https://www.vlu.edu.vn/',
-        },
-      ],
+        'Kỹ sư Điện tử - Viễn thông (Trường Đại học Khoa học, Đại học Huế - HUSC) và sinh viên ngành Tâm lý học (Khoa Xã hội và Nhân văn, Trường Đại học Văn Lang - VLU).',
+      alumniOf: {
+        '@type': 'CollegeOrUniversity',
+        name: 'Trường Đại học Khoa học, Đại học Huế',
+        sameAs: 'https://husc.edu.vn/',
+      },
+      affiliation: {
+        '@type': 'CollegeOrUniversity',
+        name: 'Trường Đại học Văn Lang',
+        sameAs: 'https://www.vlu.edu.vn/',
+      },
       knowsAbout: [
         'Electronics and Telecommunications',
         'Embedded Systems',
@@ -143,10 +178,11 @@ const jsonLdData = {
         'STM32 ARM Cortex-M',
         'ESP32',
         'Altium Designer',
+        'LoRa Sub-GHz',
         'Cognitive Psychology',
         'Psychophysiology',
+        'HRV Biofeedback',
         'Human-Computer Interaction',
-        'Biofeedback',
       ],
       sameAs: [
         'https://www.facebook.com/ntablp/',
@@ -162,13 +198,27 @@ const jsonLdData = {
       '@type': 'WebSite',
       '@id': 'https://ta.tuananhhusc.id.vn/#website',
       url: 'https://ta.tuananhhusc.id.vn/',
-      name: 'NTABLP - Nguyễn Tuấn Anh',
+      name: 'NTABLP • Nguyễn Tuấn Anh',
       description:
-        'Website cá nhân và hồ sơ kỹ thuật & nghiên cứu tâm lý học của Nguyễn Tuấn Anh (NTABLP)',
+        'Trang cá nhân, hồ sơ kỹ thuật phần cứng và ghi chép Tâm lý học của Nguyễn Tuấn Anh (NTABLP).',
       publisher: {
         '@id': 'https://ta.tuananhhusc.id.vn/#person',
       },
-      inLanguage: 'vi',
+      inLanguage: 'vi-VN',
+    },
+    {
+      '@type': 'ProfilePage',
+      '@id': 'https://ta.tuananhhusc.id.vn/#profilepage',
+      url: 'https://ta.tuananhhusc.id.vn/',
+      name: 'NTABLP | Nguyễn Tuấn Anh — Điện tử - Viễn thông (HUSC) & Tâm lý học (VLU)',
+      isPartOf: {
+        '@id': 'https://ta.tuananhhusc.id.vn/#website',
+      },
+      mainEntity: {
+        '@id': 'https://ta.tuananhhusc.id.vn/#person',
+      },
+      dateModified: '2026-12-28',
+      inLanguage: 'vi-VN',
     },
   ],
 };
@@ -181,7 +231,7 @@ export default function RootLayout({
   return (
     <html
       lang="vi"
-      className={`${manrope.variable} ${geistMono.variable}`}
+      className={`${beVietnamPro.variable} ${ibmPlexSans.variable} ${geistMono.variable}`}
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
@@ -208,6 +258,9 @@ export default function RootLayout({
         />
       </head>
       <body>
+        <a href="#main-content" className="vlu-skip-link">
+          Chuyển đến nội dung chính
+        </a>
         {children}
         <BackToTop />
         <ScrollReveal />

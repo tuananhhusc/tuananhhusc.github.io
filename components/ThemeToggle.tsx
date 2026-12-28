@@ -31,17 +31,22 @@ export default function ThemeToggle({ className = 'theme-toggle' }: { className?
 
   if (!mounted) {
     return (
-      <button className={className} aria-label="Đổi giao diện">
+      <button type="button" className={className} aria-label="Đổi giao diện sáng tối">
         <span style={{ width: 18, height: 18, display: 'inline-block' }} />
       </button>
     );
   }
 
+  const label = theme === 'dark' ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối';
+
   return (
     <button
+      type="button"
       onClick={toggleTheme}
       className={className}
-      aria-label={theme === 'dark' ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối'}
+      aria-label={label}
+      aria-pressed={theme === 'dark'}
+      title={label}
     >
       {theme === 'dark' ? (
         <svg width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
@@ -49,7 +54,7 @@ export default function ThemeToggle({ className = 'theme-toggle' }: { className?
         </svg>
       ) : (
         <svg width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
-          <path d="M233.54,142.23a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.91,37A104,104,0,0,0,136,224a103.09,103.09,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.91A8,8,0,0,0,233.54,142.23ZM136,208A88,88,0,0,1,61.1,68.49,88.35,88.35,0,0,1,104.13,38.8a104.07,104.07,0,0,0,113.07,113.07A88.35,88.35,0,0,1,136,208Z"/>
+          <path d="M233.54,142.23a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.91,37A104,104,0,0,1,136,224a103.09,103.09,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.91A8,8,0,0,0,233.54,142.23ZM136,208A88,88,0,0,1,61.1,68.49,88.35,88.35,0,0,1,104.13,38.8a104.07,104.07,0,0,0,113.07,113.07A88.35,88.35,0,0,1,136,208Z"/>
         </svg>
       )}
     </button>
